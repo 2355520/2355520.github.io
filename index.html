@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VOLTAGE STUDIO | CG Portfolio</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="fluid" aria-hidden="true"></canvas>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span>DRAG</span></div>
+
+    <header class="site-header">
+      <a class="brand magnetic" href="#top" aria-label="Voltage Studio home">
+        <span>VOLTAGE</span><span>STUDIO</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="magnetic" href="#reel">Reel</a>
+        <a class="magnetic" href="#work">Work</a>
+        <a class="magnetic" href="#lab">Lab</a>
+        <a class="magnetic" href="#contact">Contact</a>
+      </nav>
+      <button class="pulse-toggle magnetic" type="button" aria-pressed="false" aria-label="Toggle motion pulse">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-media" data-parallax>
+          <img
+            src="https://images.unsplash.com/photo-1635776062360-af423602aff3?auto=format&fit=crop&w=1800&q=90"
+            alt="Abstract neon 3D surface"
+          />
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">CG Commercial / Motion / Key Visual</p>
+          <h1 data-scramble="VOLTAGE STUDIO">VOLTAGE STUDIO</h1>
+          <p class="lead">
+            A punchy portfolio system for CG ads, launch films, poster visuals, motion tests,
+            and graphic experiments. Built to feel fast, glossy, and young.
+          </p>
+          <div class="hero-actions">
+            <a class="button hot magnetic" href="#work">Explore Work</a>
+            <button class="button ghost magnetic" type="button" data-open-reel>Launch Reel</button>
+          </div>
+        </div>
+
+        <div class="hero-hud glass">
+          <div><span>Viewport</span><strong id="viewportReadout">1920 x 1080</strong></div>
+          <div><span>Asset Slot</span><strong>assets/reel.mp4</strong></div>
+          <div><span>Status</span><strong>OPEN FOR 2026</strong></div>
+        </div>
+
+        <div class="orbital" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <section id="reel" class="reel-section">
+        <div class="section-heading">
+          <p class="eyebrow">Showreel</p>
+          <h2>Click the screen. Let the reel behave like a launch button.</h2>
+        </div>
+        <div class="reel-player glass magnetic" data-open-reel>
+          <div class="reel-poster">
+            <img
+              src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=90"
+              alt="Colorful abstract digital artwork"
+            />
+          </div>
+          <div class="reel-grid" aria-hidden="true"></div>
+          <button class="play-button magnetic" type="button" aria-label="Play showreel"><span></span></button>
+          <div class="reel-caption">
+            <span>CG AD REEL / 00:48</span>
+            <strong>Drop your video at assets/reel.mp4</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="work-section">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Selected Drops</p>
+            <h2>Tap a project, drag the gallery, hover the cards.</h2>
+          </div>
+          <div class="filter-bar glass" role="tablist" aria-label="Project filters">
+            <button class="active magnetic" type="button" data-filter="all">All</button>
+            <button class="magnetic" type="button" data-filter="cg">CG</button>
+            <button class="magnetic" type="button" data-filter="ad">Ad</button>
+            <button class="magnetic" type="button" data-filter="graphic">Graphic</button>
+          </div>
+        </div>
+
+        <div class="work-layout">
+          <aside class="project-list glass" aria-label="Project list">
+            <button class="project-tab active magnetic" type="button" data-project="0" data-category="cg">
+              <span>01</span><strong>Chrome Bloom</strong><small>CG Beauty Film</small>
+            </button>
+            <button class="project-tab magnetic" type="button" data-project="1" data-category="ad">
+              <span>02</span><strong>Hyper Soda</strong><small>Commercial Launch</small>
+            </button>
+            <button class="project-tab magnetic" type="button" data-project="2" data-category="graphic">
+              <span>03</span><strong>Poster Grid</strong><small>Key Visual System</small>
+            </button>
+            <button class="project-tab magnetic" type="button" data-project="3" data-category="cg">
+              <span>04</span><strong>Liquid Device</strong><small>Product CGI</small>
+            </button>
+          </aside>
+
+          <article class="project-stage tilt-card">
+            <div class="project-image">
+              <img id="projectImage" src="" alt="" />
+              <div class="project-index glass" id="projectIndex">01 / 04</div>
+            </div>
+            <div class="project-info glass">
+              <p class="eyebrow" id="projectType"></p>
+              <h3 id="projectTitle"></h3>
+              <p id="projectDescription"></p>
+              <div class="metrics" id="projectMetrics"></div>
+              <div class="stage-controls">
+                <button class="magnetic" type="button" data-prev aria-label="Previous project">←</button>
+                <button class="magnetic" type="button" data-next aria-label="Next project">→</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery-section" aria-label="Draggable visual wall">
+        <div class="marquee">
+          <span>CG ADS</span><span>KEY VISUALS</span><span>MOTION TESTS</span><span>POSTERS</span>
+        </div>
+        <div class="drag-strip" data-drag-strip tabindex="0">
+          <figure class="tilt-card">
+            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=900&q=90" alt="Abstract chrome material" />
+            <figcaption>assets/cg-01.jpg</figcaption>
+          </figure>
+          <figure class="tilt-card">
+            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=90" alt="Neon interface color" />
+            <figcaption>assets/poster-01.jpg</figcaption>
+          </figure>
+          <figure class="tilt-card">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=90" alt="Retro arcade light" />
+            <figcaption>assets/ad-01.jpg</figcaption>
+          </figure>
+          <figure class="tilt-card">
+            <img src="https://images.unsplash.com/photo-1604076913837-52ab5629fba9?auto=format&fit=crop&w=900&q=90" alt="Colorful abstract glass" />
+            <figcaption>assets/cg-02.jpg</figcaption>
+          </figure>
+          <figure class="tilt-card">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=90" alt="Graphic neon wall" />
+            <figcaption>assets/poster-02.jpg</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="lab" class="lab-section">
+        <div class="section-heading">
+          <p class="eyebrow">Visual Lab</p>
+          <h2>A tiny interactive color-grade slider for flat works and CGI breakdowns.</h2>
+        </div>
+        <div class="lab-grid">
+          <div class="compare glass" data-compare>
+            <img
+              class="compare-base"
+              src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=1300&q=90"
+              alt="Original abstract visual"
+            />
+            <div class="compare-top">
+              <img
+                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1300&q=90"
+                alt="Final graded abstract visual"
+              />
+            </div>
+            <input type="range" min="8" max="92" value="54" aria-label="Compare original and final" />
+            <div class="compare-handle" aria-hidden="true"></div>
+          </div>
+          <div class="lab-copy glass">
+            <p class="eyebrow">Reserved Slots</p>
+            <h3>CG / AD / GRAPHIC</h3>
+            <p>
+              Replace the remote images with your own files in the assets folder. This area can become
+              process breakdowns, still posters, A/B color tests, or campaign frames.
+            </p>
+            <div class="tag-cloud">
+              <span>Houdini</span><span>C4D</span><span>Octane</span><span>Redshift</span>
+              <span>AE</span><span>Poster</span><span>Launch Film</span><span>Social Cut</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <p class="eyebrow">Next Drop</p>
+        <h2>Built for CG ads, young brands, digital campaigns, and polished visual chaos.</h2>
+        <a class="contact-link magnetic" href="mailto:hello@example.com">hello@example.com</a>
+      </section>
+    </main>
+
+    <dialog class="reel-modal" aria-label="Showreel modal">
+      <button class="modal-close magnetic" type="button" aria-label="Close">×</button>
+      <div class="modal-frame">
+        <video controls poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=90">
+          <source src="./assets/reel.mp4" type="video/mp4" />
+        </video>
+        <p>Video slot: <code>assets/reel.mp4</code>. Keep the same filename and it will play here.</p>
+      </div>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
